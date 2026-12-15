@@ -1,4 +1,4 @@
-1. Find teh most frequent element
+1. Find the most frequent element
 
 #include <iostream>
 #include <vector>
@@ -31,3 +31,74 @@ int main(){
     cout<<res<<endl;
 }
 
+2. Find the First Non-Repeating Element
+
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+using namespace std;
+
+//arr = {4, 5, 1, 2, 1, 4, 5};
+
+int main(){
+    vector<int>arr;
+    int n;
+    cout<<"Enter the number of elements:"<<endl;
+    cin>>n;
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        arr.push_back(x);
+    }
+    int res=-1;
+    unordered_map<int,int>mpp;
+    for(int i=0;i<arr.size();i++){
+        mpp[arr[i]]++;
+    }
+    for(auto it:mpp){
+        if(it.second==1){
+            res=it.first;
+            break;
+        }
+    }
+    cout<<res<<endl;
+}
+
+3. Sort elements by frequency
+
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+#include <algorithm>
+
+using namespace std;
+
+//Sort Elements by Frequency
+//arr = {4, 4, 4, 2, 2, 3, 3, 3, 3, 1};
+
+int main(){
+    vector<int>arr;
+    int n;
+    cout<<"Enter the number of elements:"<<endl;
+    cin>>n;
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        arr.push_back(x);
+    }
+    unordered_map<int,int>mpp;
+    for(int x:arr){
+        mpp[x]++;
+    }
+    //&-> so that lambda can access local variables like mpp
+    sort(arr.begin(),arr.end(),[&](int a, int b){
+        if(mpp[a]==mpp[b]){
+            return a<b;
+        }
+        return mpp[a]>mpp[b];
+    });
+    cout<<"Sorted:"<<endl;
+    for(int x:arr){
+        cout<<x<<" ";
+    }
+}
