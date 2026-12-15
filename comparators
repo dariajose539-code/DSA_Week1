@@ -1,0 +1,194 @@
+
+#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
+
+using namespace std;
+
+// Problem 1: Sort integers in descending order
+bool comp1(int a, int b){
+    return a > b;
+}
+
+// Problem 2: Sort pairs by second element in ascending order
+bool comp2(pair<int,int> a, pair<int,int> b){
+    return a.second < b.second;
+}
+
+// Problem 3: First element ascending, second element descending
+bool comp3(pair<int,int> a, pair<int,int> b){
+    if(a.first == b.first){
+        return a.second > b.second;
+    }
+    return a.first < b.first;
+}
+
+// Problem 4: Sort strings by length in ascending order
+bool comp4(string s1, string s2){
+    return s1.length() < s2.length();
+}
+
+// Student structure
+struct Student{
+    string name;
+    int marks;
+};
+
+// Employee structure
+struct Employee{
+    int id;
+    string name;
+    int salary;
+};
+
+// Problem 5: Marks descending, names alphabetically if marks are equal
+bool comp5(Student a, Student b){
+    if(a.marks == b.marks){
+        return a.name < b.name;
+    }
+    return a.marks > b.marks;
+}
+
+int main(){
+
+    // --------------------------------
+    // Problem 1: Descending order
+    // --------------------------------
+
+    vector<int> arr = {4,5,2,4,7,1};
+
+    sort(arr.begin(), arr.end(), comp1);
+
+    cout << "\nProblem 1: Descending order\n";
+
+    for(int x : arr){
+        cout << x << " ";
+    }
+    cout << endl;
+
+
+    // --------------------------------
+    // Problem 2: Sort pairs by second element
+    // --------------------------------
+
+    vector<pair<int,int>> p1 = {
+        {1,5}, {10,3}, {4,6}, {12,17}
+    };
+
+    sort(p1.begin(), p1.end(), comp2);
+
+    cout << "\nProblem 2: Sort by second element ascending\n";
+
+    for(auto it : p1){
+        cout << it.first << " " << it.second << endl;
+    }
+
+
+    // --------------------------------
+    // Problem 3: First ascending, second descending
+    // --------------------------------
+
+    vector<pair<int,int>> p2 = {
+        {1,5}, {10,3}, {4,6}, {12,17}
+    };
+
+    sort(p2.begin(), p2.end(), comp3);
+
+    cout << "\nProblem 3: First ascending, second descending\n";
+
+    for(auto it : p2){
+        cout << it.first << " " << it.second << endl;
+    }
+
+
+    // --------------------------------
+    // Problem 4: Sort strings by length
+    // --------------------------------
+
+    vector<string> s1 = {
+        "apple", "orange", "hi"
+    };
+
+    sort(s1.begin(), s1.end(), comp4);
+
+    cout << "\nProblem 4: Sort strings by length\n";
+
+    for(string s : s1){
+        cout << s << endl;
+    }
+
+
+    // --------------------------------
+    // Problem 5: Sort students by marks
+    // --------------------------------
+
+    vector<Student> s2 = {
+        {"John", 56},
+        {"Rahul", 90},
+        {"Ravi", 34},
+        {"Anu", 90},
+        {"Arun", 56}
+    };
+
+    sort(s2.begin(), s2.end(), comp5);
+
+    cout << "\nProblem 5: Student ranking\n";
+
+    for(auto it : s2){
+        cout << it.name << " " << it.marks << endl;
+    }
+
+
+    // --------------------------------
+    // Problem 6: Lambda comparator
+    // Sort pairs by first element ascending
+    // --------------------------------
+
+    vector<pair<int,int>> p3 = {
+        {1,5}, {10,3}, {4,6}, {12,17}
+    };
+
+    sort(p3.begin(), p3.end(),
+        [](pair<int,int> a, pair<int,int> b){
+            return a.first < b.first;
+        }
+    );
+
+    cout << "\nProblem 6: Lambda comparator\n";
+
+    for(auto it : p3){
+        cout << it.first << " " << it.second << endl;
+    }
+
+
+    // --------------------------------
+    // Problem 7: stable_sort()
+    // Salary descending, preserve original
+    // order when salaries are equal
+    // --------------------------------
+
+    vector<Employee> e = {
+        {101, "Daria", 100000},
+        {202, "Rahul", 876746},
+        {301, "Ravi", 124355},
+        {401, "John", 100000},
+        {501, "Anu", 876746}
+    };
+
+    stable_sort(e.begin(), e.end(),
+        [](Employee e1, Employee e2){
+            return e1.salary > e2.salary;
+        }
+    );
+
+    cout << "\nProblem 7: Employee salary ranking\n";
+
+    for(auto it : e){
+        cout << it.id << " "
+             << it.name << " "
+             << it.salary << endl;
+    }
+
+    return 0;
+}
